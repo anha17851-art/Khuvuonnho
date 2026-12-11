@@ -3595,69 +3595,94 @@ loadRealModelsForKey(true);
     };
 })();
 </script>
-   <script>
-/* === PATCH FIX: XÁC ĐỊNH ĐÚNG GIAI ĐOẠN TÌNH CẢM & BẠN BÈ CHO THƯ TAY === */
-(function fixLetterStageAnalysis() {
-    // Định nghĩa lại các giai đoạn đa dạng và thực tế hơn
-    const REAL_STAGE_LABELS = {
-        1: "🤍 Giai đoạn 1: Khách sáo & Mới quen",
+<script>
+/* === PATCH FIX: THƯ TAY CHUẨN XÁC — KHÔNG DỰ PHÒNG + KHÔNG TIỂU THUYẾT === */
+(function fixLetterStrictNoFallback() {
+    const STAGE_NAMES = {
+        1: "🤍 Giai đoạn 1: Mới quen & Xã giao",
         2: "🌿 Giai đoạn 2: Bạn bè & Oan gia thân thiết",
         3: "🌸 Giai đoạn 3: Mập mờ & Rung động",
         4: "💖 Giai đoạn 4: Thâm tình & Yêu sâu đậm"
     };
 
-    // Ghi đè hàm phân tích giai đoạn tình cảm
+    // 1. Ép xóa ngay lá thư cũ bị lỗi định dạng dài dòng hoặc sai giai đoạn 4
+    const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
+    const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
+    try {
+        const old = JSON.parse(localStorage.getItem(storeKey) || "null");
+        if (old && (old.stageNum === 4 || (old.content && /Địa điểm:|Thời gian:|Thời tiết:|Sau khi quay về|Nội dung lá thư/i.test(old.content)))) {
+            localStorage.removeItem(storeKey);
+        }
+    } catch {}
+
+    // 2. Nhận diện đúng Bạn Bè / Oan Gia
     window.analyzeStage = async function(char, recentText, msgCount, personaText) {
+        if (recentText && /mày|tao|con heo|thằng|lão|ông|bà|bún chả/i.test(recentText)) return 2;
+        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
+        if (apiKey && (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) && typeof callGeminiDirect === "function") {
+            try {
+                const prompt = `Phân tích quan hệ giữa "${char.name}" và người chơi:
+[CHAT GẦN ĐÂY]: ${recentText}
+QUY TẮC: Nếu xưng mày-tao, bạn bè, cùng lớp, trêu chọc -> BẮT BUỘC CHỌN 2.
+Chỉ trả về 1 con số: 1 (Mới quen), 2 (Bạn bè/Oan gia), 3 (Mập mờ), 4 (Yêu sâu đậm).`;
+                const r = await callGeminiDirect("gemini-2.5-flash-lite", { 
+                    contents: [{ role: "user", parts: [{ text: prompt }] }] 
+                }, { fastJson: true });
+                const n = parseInt((r.reply || "").match(/[1-4]/)?.[0] || "0", 10);
+                if (n >= 1 && n <= 4) return n;
+            } catch {}
+        }
+        return 2;
+    };
+
+    // 3. Chỉ viết khi AI tạo được mẩu giấy nhắn (2-4 câu). Lỗi hoặc mạng yếu = KHÔNG CÓ THƯ, KHÔNG TỰ BỊA VĂN DỰ PHÒNG!
+    window.generateLetterBody = async function(char, stageNum, recentText, uName, pDesc) {
         const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
         if (apiKey && (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) && typeof callGeminiDirect === "function") {
             try {
                 const prompt = 
-`Phân tích mối quan hệ giữa nhân vật "${char.name}" và người chơi dựa trên tính cách và hội thoại:
-[THIẾT LẬP NHÂN VẬT]: ${char.systemPrompt || ""}
-[HỒ SƠ NGƯỜI CHƠI]: ${personaText}
-[ĐOẠN CHAT GẦN ĐÂY]:
+`Bạn đang nhập vai "${char.name}". Hãy viết một LỜI NHẮN TAY / MẨU GIẤY NOTE NGẮN (2 đến 4 câu) gửi cho "${uName}".
+[TÍNH CÁCH NHÂN VẬT]: ${char.systemPrompt || ""}
+[HỒ SƠ NGƯỜI CHƠI]: ${pDesc}
+[MỐI QUAN HỆ]: ${STAGE_NAMES[stageNum]}
+[CHAT GẦN ĐÂY]:
 ${recentText || "(Chưa có nhiều hội thoại)"}
 
-QUY TẮC PHÂN TÍCH QUAN TRỌNG:
-- Nếu hai người xưng hô "mày - tao", bạn bè cùng lớp, trêu chọc, rủ đi học/đi ăn, bạo lực hài hước, chiến hữu, oan gia -> BẮT BUỘC CHỌN SỐ 2 (Bạn bè & Oan gia thân thiết). Tuyệt đối KHÔNG chọn 3 hoặc 4 nếu không có tình cảm lãng mạn yêu đương!
-- Trả về DUY NHẤT 1 CON SỐ (1, 2, 3 hoặc 4):
-1: Xa cách, mới quen, xã giao, người lạ.
-2: Bạn bè, bạn thân, bạn cùng bàn, chiến hữu, oan gia trêu chọc (dù thân đến mấy nhưng là bạn thì vẫn là 2!).
-3: Mập mờ, thầm thích, thả thính, có tình cảm đôi lứa rung động.
-4: Đã xác định tình cảm yêu đương sâu đậm, người yêu, thâm tình lãng mạn.`;
+QUY TẮC BẮT BUỘC:
+1. CẤM TUYỆT ĐỐI viết "Địa điểm:", "Thời gian:", "Thời tiết:".
+2. CẤM TUYỆT ĐỐI viết ngôi thứ ba dẫn truyện (CẤM: "Hắn ném...", "Sau khi về...", "Nội dung lá thư:").
+3. CHỈ VIẾT LỜI NHẮN TRỰC TIẾP của "${char.name}" (như tờ giấy note ngắn dặn dò/trêu chọc).
+4. Giữ đúng xưng hô của nhân vật (bạn bè mày-tao thì xưng mày-tao, không được sến).`;
 
                 const r = await callGeminiDirect("gemini-2.5-flash-lite", { 
                     contents: [{ role: "user", parts: [{ text: prompt }] }] 
                 }, { fastJson: true });
                 
-                const n = parseInt((r.reply || "").match(/[1-4]/)?.[0] || "0", 10);
-                if (n >= 1 && n <= 4) return n;
-            } catch {}
-        }
-        
-        // Nếu không gọi được AI: mặc định là bạn bè (2) chứ KHÔNG tự nhảy lên yêu đương (4)
-        if (recentText && /mày|tao|con heo|thằng|lão|ông|bà/i.test(recentText)) return 2;
-        if (msgCount < 6) return 1;
-        return 2; 
-    };
-
-    // Khi kiểm tra thư tay, áp dụng nhãn đúng
-    if (typeof openDailyLetter === "function") {
-        const _origOpenLetter = openDailyLetter;
-        openDailyLetter = async function() {
-            // Xóa cache thư cũ bị gắn sai nhãn để tạo lại thư mới đúng nhãn
-            const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
-            const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
-            try {
-                const stored = JSON.parse(localStorage.getItem(storeKey) || "null");
-                if (stored && stored.stageNum === 4 && stored.content && /mày|tao|con heo/i.test(stored.content)) {
-                    localStorage.removeItem(storeKey); // Xóa để tạo lại chuẩn giai đoạn 2
+                if (r.reply) {
+                    let clean = r.reply
+                        .replace(/^(Bức thư:|Thư gửi .*?:|Lời nhắn:|Nội dung lá thư tay:)/i, "")
+                        .replace(/“|”|"/g, "")
+                        .trim();
+                    if (clean.includes("Nội dung lá thư tay:")) clean = clean.split("Nội dung lá thư tay:").pop().trim();
+                    if (clean.length > 5) return clean;
                 }
             } catch {}
-            return await _origOpenLetter();
-        };
-    }
+        }
+        // Không gọi được AI -> Trả về rỗng để hệ thống báo "Hôm nay chưa có thư", tuyệt đối không dùng văn mẫu!
+        return null;
+    };
+
+    // 4. Cập nhật hàm tạo thư: Nếu không có nội dung thì báo Chưa có thư
+    const _origCheckLetter = checkOrBuildTodayLetter;
+    window.checkOrBuildTodayLetter = async function() {
+        const res = await _origCheckLetter();
+        if (res && res.hasLetter && !res.content) {
+            res.hasLetter = false;
+            res.emptyNote = `${res.charName || "Người ấy"} hôm nay bận việc nên chưa gửi thư cho bạn. Hãy ghé trò chuyện thêm nhé! ♡`;
+        }
+        return res;
+    };
 })();
-</script> 
+</script>  
 </body>
 </html>
