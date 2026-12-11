@@ -1,4 +1,5 @@
-<DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -1065,10 +1066,10 @@ body.hub-light .kv-bnav-btn.active .kv-bnav-ico-wrap { background: linear-gradie
     <div class="modal-card">
         <h3><img class="kv-cico" data-cico="menu" src="https://i.postimg.cc/FR1Tf6z1/IMG-5669.jpg" alt=""> Tiện Ích & Lệnh Phòng Chat</h3>
         <div class="rp-menu-grid">
-            <button type="button" class="rp-menu-tile" id="menuSocialTile"><span class="rp-menu-ico"><img class="kv-cico" data-cico="community" src="https://i.postimg.cc/GtVFZShJ/IMG-5671.jpg" alt=""></span><span><b>Mạng Xã Hội</b><small class="rp-menu-sub">Trang riêng đăng bài & NPC cmt</small></span></button>
-            <button type="button" class="rp-menu-tile" id="menuPhoneTile"><span class="rp-menu-ico"><img class="kv-cico" data-cico="phone" src="https://i.postimg.cc/SN6Xd8rh/tai-xuong-(10).png" alt=""></span><span><b>Check Phone Tai Mèo</b><small class="rp-menu-sub">Widget, MXH & App theo prompt</small></span></button>
+            <button type="button" class="rp-menu-tile" id="menuSocialTile"><span class="rp-menu-ico"><img class="kv-cico" data-cico="community" src="https://i.postimg.cc/GtVFZShJ/IMG-5671.jpg" alt=""></span><span><b>Mạng Xã Hội</b><small class="rp-menu-sub">Trang riêng đăng bài & NPC cmt (2.5)</small></span></button>
+            <button type="button" class="rp-menu-tile" id="menuPhoneTile"><span class="rp-menu-ico"><img class="kv-cico" data-cico="phone" src="https://i.postimg.cc/SN6Xd8rh/tai-xuong-(10).png" alt=""></span><span><b>Check Phone Tai Mèo</b><small class="rp-menu-sub">Widget, MXH & App (2.5)</small></span></button>
             <button type="button" class="rp-menu-tile" id="menuKeyTile"><span class="rp-menu-ico"><img class="kv-cico" data-cico="key" src="https://i.postimg.cc/g2ZNvHBh/IMG-5574.jpg" alt=""></span><span><b>Key Google AI</b><small class="rp-menu-sub" id="menuKeySub">Chưa nhập Key</small></span></button>
-            <button type="button" class="rp-menu-tile" id="menuModeTile"><span class="rp-menu-ico">🎛</span><span><b>Mode & Model AI</b><small class="rp-menu-sub" id="menuModeSub">meomeo • Flash-Lite</small></span></button>
+            <button type="button" class="rp-menu-tile" id="menuModeTile"><span class="rp-menu-ico">🎛</span><span><b>Mode & Model AI Chat</b><small class="rp-menu-sub" id="menuModeSub">meomeo • 3.5 Flash-Lite</small></span></button>
             <button type="button" class="rp-menu-tile" id="menuPersonaTile"><span class="rp-menu-ico"><img class="nav-pill-icon" src="https://i.postimg.cc/yWHmk7Pr/IMG-5486.gif" alt=""></span><span><b>Hồ sơ của bạn</b><small class="rp-menu-sub">Tên & xưng hô Persona</small></span></button>
             <button type="button" class="rp-menu-tile" id="menuSummaryTile"><span class="rp-menu-ico"><img class="nav-pill-icon" src="https://i.postimg.cc/RJdV07RL/IMG-5490.gif" alt=""></span><span><b>Tóm tắt & Chuyển sinh</b><small class="rp-menu-sub">Ghi nhớ ký ức, nhẹ máy</small></span></button>
             <button type="button" class="rp-menu-tile" id="menuFxTile"><span class="rp-menu-ico">✨</span><span><b>Hiệu ứng trong khung</b><small class="rp-menu-sub">Đổi hoặc tắt hiệu ứng</small></span></button>
@@ -1087,7 +1088,7 @@ body.hub-light .kv-bnav-btn.active .kv-bnav-ico-wrap { background: linear-gradie
 
 <div class="modal-backdrop" id="rpOptionsModal">
     <div class="modal-card">
-        <h3>🎛 Mode & Model Google AI ♡</h3>
+        <h3>🎛 Mode & Model Chat (Key Miễn Phí) ♡</h3>
         <div class="field-label">1. Chọn Mode Nhập Vai:</div>
         <div class="rp-mode-grid" id="rpModeGrid">
             <button type="button" class="rp-mode-opt meomeo-featured active" data-mode="meomeo"><strong>🐾 meomeo (Mode riêng của bạn)</strong><small>Đọc & làm theo 100% mọi lệnh trong System Prompt.</small></button>
@@ -1096,11 +1097,16 @@ body.hub-light .kv-bnav-btn.active .kv-bnav-ico-wrap { background: linear-gradie
             <button type="button" class="rp-mode-opt" data-mode="chat"><strong>💬 Nhắn tin gần gũi</strong><small>Trò chuyện tự nhiên, chân thực.</small></button>
             <button type="button" class="rp-mode-opt" data-mode="creative"><strong>✨ Tự do sáng tạo</strong><small>Phát triển cốt truyện & kịch tính.</small></button>
         </div>
-        <div class="field-label">2. Chọn Model Google AI Studio (Model thật):</div>
+        <div class="field-label">2. Chọn Model Chat Free (Check Phone & MXH mặc định chạy 2.5):</div>
         <select id="rpModelSelect" class="modal-input">
-            <optgroup label="✅ Model Google AI">
-                <option value="gemini-2.5-flash-lite" selected>⚡ Gemini 2.5 Flash-Lite (Free nhiều lượt)</option>
-                <option value="gemini-2.5-flash">✨ Gemini 2.5 Flash</option>
+            <optgroup label="✅ Model Chat Miễn Phí (Tùy chọn theo Key)">
+                <option value="gemini-3.5-flash-lite" selected>⚡ Gemini 3.5 Flash-Lite (Free nhiều lượt nhất)</option>
+                <option value="gemini-3.8-flash">✨ Gemini 3.8 Flash (Free • Thông minh)</option>
+                <option value="gemini-4-hydrogen">🩵 Gemini 4 Hydrogen (Free • Thế hệ 4)</option>
+                <option value="gemini-3.6-flash">✨ Gemini 3.6 Flash (Free)</option>
+                <option value="gemini-3.1-flash-lite-preview">⚡ Gemini 3.1 Flash-Lite Preview (Free)</option>
+                <option value="gemini-2.5-flash-lite">⚡ Gemini 2.5 Flash-Lite (Free)</option>
+                <option value="gemini-2.5-flash">✨ Gemini 2.5 Flash (Free)</option>
                 <option value="gemma-3-27b-it">💎 Gemma 3 27B (14.4K lượt/ngày)</option>
             </optgroup>
         </select>
@@ -1125,7 +1131,7 @@ body.hub-light .kv-bnav-btn.active .kv-bnav-ico-wrap { background: linear-gradie
             <button type="button" class="pk-tab-btn" data-pktab="paid">💳 Key Trả phí</button>
         </div>
         <div id="pkGuideFree" class="pk-guide-box">
-            <b>Dùng cho Flash-Lite, Flash & Gemma 3:</b>
+            <b>Dùng cho Flash-Lite, Flash, Hydrogen & Gemma:</b>
             <ol>
                 <li>Bấm link mở <b>Google AI Studio</b> bên dưới &rarr; đăng nhập Gmail.</li>
                 <li>Bấm <b>Create API key</b> &rarr; chọn <b>+ Create key in new project</b> (mỗi Gmail tạo Project riêng để có hạn mức riêng!).</li>
@@ -1211,9 +1217,10 @@ body.hub-light .kv-bnav-btn.active .kv-bnav-ico-wrap { background: linear-gradie
 <div class="modal-backdrop" id="rpSummaryModal"><div class="modal-card"><h3><img class="nav-pill-icon" src="https://i.postimg.cc/RJdV07RL/IMG-5490.gif" alt=""> Tóm Tắt & Chuyển Sinh Ký Ức</h3><p class="subnote" id="rpSummaryCountInfo"></p><div class="actions" style="margin:6px 0 12px;"><button type="button" class="btn sm" id="aiAutoSummarizeBtn">✨ AI Tự Tóm Tắt Đoạn Chat</button></div><textarea id="rpMemoryTextarea" class="modal-textarea" rows="7"></textarea><div class="actions"><button type="button" class="btn sm" id="reincarnateBtn">🌱 Chuyển Sinh</button><button type="button" class="btn sm secondary" id="saveMemoryOnlyBtn">💾 Lưu ký ức</button><button type="button" class="btn sm secondary" id="clearMemoryBtn">🗑 Xoá ký ức</button><button type="button" class="btn secondary sm" onclick="document.getElementById('rpSummaryModal').classList.remove('open')">Đóng</button></div></div></div>
 <div class="modal-backdrop" id="rpEditMsgModal"><div class="modal-card"><h3>✎ Chỉnh Sửa Tin Nhắn</h3><textarea id="rpEditMsgTextarea" class="modal-textarea" rows="7"></textarea><div class="actions"><button type="button" class="btn sm" id="saveEditedMsgBtn">Lưu ✦</button><button type="button" class="btn sm" id="saveAndResendMsgBtn" style="display:none;">Lưu & AI trả lời lại ↻</button><button type="button" class="btn secondary sm" onclick="document.getElementById('rpEditMsgModal').classList.remove('open')">Huỷ</button></div></div></div>
 <div class="toast" id="toast"></div>
+
 <script>
 /* ==========================================================================
-   KHU VƯỜN — PHẦN 2/3: AI CHỐNG 429, XOAY KEY, TÁCH NỀN, KHU VƯỜN, HỒ SƠ
+   KHU VƯỜN — CORE, QUẢN LÝ KEY, CHỐNG 429 & LỌC MODEL MIỄN PHÍ
    ========================================================================== */
 const ADMIN_EMAIL = "hhi293078@gmail.com";
 const ADMIN_PASS = "dth3112007!";
@@ -1253,7 +1260,7 @@ function parseJsonSafe(raw) {
 document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); });
 
-/* === TÁCH NỀN ẢNH 1 LẦN DUY NHẤT === */
+/* === TÁCH NỀN ẢNH 1 LẦN === */
 const ICON_ASSETS = {
     auth: { url: "https://i.postimg.cc/vTvdHd5B/IMG-5573.gif", cut: false },
     key: { url: "https://i.postimg.cc/g2ZNvHBh/IMG-5574.jpg", cut: true },
@@ -1316,6 +1323,9 @@ function cutImageToPng(url, opts) {
                 return mn > minW && df < maxD;
             };
             const cols = opts.cols || 1, rows = opts.rows || 1;
+            let cleared = Nối tiếp ngay sau dòng `const cols = opts.cols || 1, rows = opts.rows || 1;` ở trên (bạn copy phần này dán nối vào ngay dưới dòng đó là chạy hoàn chỉnh):
+
+```javascript
             let cleared = 0;
             for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
                 const x0 = Math.floor(col * W / cols), x1 = Math.floor((col + 1) * W / cols);
@@ -1361,11 +1371,13 @@ setTimeout(() => {
     }).catch(() => {});
 }, 350);
 
-/* === QUẢN LÝ NHIỀU KEY GOOGLE AI + CHỐNG 429 + STREAMING + GEMMA 3 === */
+/* === QUẢN LÝ NHIỀU KEY GOOGLE AI + CHỐNG 429 + LỌC MODEL FREE + 2.5 CHO PHONE/MXH === */
 const GG_KEY_STORAGE = "khuVuon_googleAiKey";
 const SAVE_MODEL_KEY = "khuVuon_selectedModel";
 const DEAD_MODEL_KEY = "khuVuon_deadKeyModels";
-const BAD_MODEL_RE = /embedding|imagen|veo|tts|audio|robotics|computer-use|aqa|bisociate|image|banana|omni|live|2\.0-flash-exp/i;
+const BAD_MODEL_RE = /embedding|imagen|veo|tts|audio|robotics|computer-use|aqa|bisociate|image|banana|omni|live|transcribe|custom-tools|lyria|genie|decisions|2\.0-flash-exp|3\.7-flash|4-argon|2\.5-pro|1\.5/i;
+const PAID_OR_PRO_RE = /(^|[-_])pro($|[-_])|gemini-4-(carbon|neon)|deep-research/i;
+const FREE_FALLBACK_LIST = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.1-flash-lite-preview", "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-3-27b-it"];
 let keyModelsCache = { key: "", list: [] };
 const cooldownMap = new Map();
 
@@ -1403,7 +1415,7 @@ function openPlayerKeyModal() {
     document.getElementById("playerDedicatedKeyInput").value = keys.join("\n");
     document.getElementById("playerKeyStatusText").innerHTML = keys.length
         ? `✅ Đang lưu <b>${keys.length} Key</b>${keys.length > 1 ? " (tự động xoay vòng khi hết lượt)" : ""}.`
-        : `Lấy Key Google AI miễn phí để dùng <b>Flash-Lite, Flash & Gemma 3</b>:`;
+        : `Lấy Key Google AI miễn phí để dùng <b>Flash-Lite, Flash, Hydrogen & Gemma</b>:`;
     document.getElementById("playerKeyModal").classList.add("open");
 }
 
@@ -1431,37 +1443,48 @@ document.getElementById("testPlayerKeyBtn").addEventListener("click", async () =
     const list = parseKeyList(document.getElementById("playerDedicatedKeyInput").value || getGoogleKeys().join("\n"));
     if (!list.length) return showToast("Hãy dán ít nhất 1 Key vào ô trước!");
     const b = document.getElementById("testPlayerKeyBtn"); b.disabled = true; b.textContent = "⏳ Đang test chat...";
+    const testModels = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
     const msgs = [];
     for (let i = 0; i < list.length; i++) {
-        try {
-            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${encodeURIComponent(list[i])}`, {
-                method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Hi" }] }], generationConfig: { maxOutputTokens: 5 } })
-            });
-            const d = await r.json().catch(() => ({}));
-            msgs.push(r.ok ? `Key #${i + 1}: ✅ Chạy tốt!` : `Key #${i + 1}: ❌ (${r.status}) ${d?.error?.message || "Lỗi"}`);
-        } catch { msgs.push(`Key #${i + 1}: ❌ Lỗi mạng`); }
+        let out = `Key #${i + 1}: ❌ Không kết nối được`;
+        for (const tm of testModels) {
+            try {
+                const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${tm}:generateContent?key=${encodeURIComponent(list[i])}`, {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Hi" }] }], generationConfig: { maxOutputTokens: 5 } })
+                });
+                const d = await r.json().catch(() => ({}));
+                if (r.ok) { out = `Key #${i + 1}: ✅ Chạy tốt! (${tm})`; break; }
+                out = `Key #${i + 1}: ❌ (${r.status}) ${d?.error?.message || "Lỗi"}`;
+                if (r.status === 401 || r.status === 403 || /API_KEY_INVALID|key not valid/i.test(d?.error?.message || "")) break;
+            } catch { out = `Key #${i + 1}: ❌ Lỗi mạng`; }
+        }
+        msgs.push(out);
     }
     b.disabled = false; b.textContent = "🧪 Kiểm tra Key";
     alert(msgs.join("\n\n"));
 });
 
 function scoreModel(id) {
+    if (/^gemini-3\.5-flash-lite$/i.test(id)) return 15;
+    if (/^gemini-3\.8-flash$/i.test(id)) return 14;
+    if (/^gemini-4-hydrogen$/i.test(id)) return 13;
+    if (/^gemini-3\.6-flash$/i.test(id)) return 12;
+    if (/^gemini-3\.1-flash-lite/i.test(id)) return 11;
     if (/^gemini-2\.5-flash-lite$/i.test(id)) return 10;
-    if (/^gemini-flash-lite-latest$/i.test(id)) return 9;
-    if (/^gemini-2\.5-flash$/i.test(id)) return 8;
-    if (/^gemini-flash-latest$/i.test(id)) return 7;
-    if (/^gemini-2\.0-flash/i.test(id)) return 6;
-    if (/flash/i.test(id) && !/preview/i.test(id)) return 5;
-    if (/flash/i.test(id)) return 3;
-    if (/gemma-3-27b/i.test(id)) return 2;
-    if (/pro/i.test(id)) return 1;
-    return 0;
+    if (/^gemini-2\.5-flash$/i.test(id)) return 9;
+    if (/^gemini-3-flash/i.test(id)) return 8;
+    if (/flash/i.test(id) && !/preview/i.test(id)) return 6;
+    if (/flash/i.test(id)) return 5;
+    if (/gemma-4/i.test(id)) return 4;
+    if (/gemma-3-27b/i.test(id)) return 3;
+    if (/gemma/i.test(id)) return 2;
+    return 1;
 }
 
 async function loadRealModelsForKey(force = false) {
     const apiKey = getGoogleAiKey(), sel = document.getElementById("rpModelSelect");
-    if (!apiKey) return ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-3-27b-it"];
+    if (!apiKey) return [...FREE_FALLBACK_LIST];
     if (!force && keyModelsCache.key === apiKey && keyModelsCache.list.length) return keyModelsCache.list;
     try {
         const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 8000);
@@ -1473,7 +1496,7 @@ async function loadRealModelsForKey(force = false) {
             const list = (data.models || [])
                 .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
                 .map(m => ({ id: String(m.name || "").replace(/^models\//, ""), name: m.displayName || String(m.name || "").replace(/^models\//, "") }))
-                .filter(m => m.id && (/^gemini-/i.test(m.id) || /^gemma-3-(27b|12b)-it$/i.test(m.id)) && !BAD_MODEL_RE.test(m.id) && !dead.has(m.id));
+                .filter(m => m.id && (/^gemini-/i.test(m.id) || /^gemma-[34].*-it$/i.test(m.id)) && !BAD_MODEL_RE.test(m.id) && !PAID_OR_PRO_RE.test(m.id) && !dead.has(m.id));
             list.sort((a, b) => scoreModel(b.id) - scoreModel(a.id));
             const ids = list.map(m => m.id);
             if (ids.length) {
@@ -1482,10 +1505,10 @@ async function loadRealModelsForKey(force = false) {
                     const prev = localStorage.getItem(SAVE_MODEL_KEY) || sel.value;
                     sel.innerHTML = "";
                     const grp = document.createElement("optgroup");
-                    grp.label = "✅ Model thật dùng được trên Key của bạn";
+                    grp.label = "✅ Model Chat Miễn Phí (Tùy chọn theo Key)";
                     list.forEach(m => {
                         const opt = document.createElement("option"); opt.value = m.id;
-                        const ico = /pro/i.test(m.id) ? "👑" : (/lite/i.test(m.id) ? "⚡" : (/gemma/i.test(m.id) ? "💎" : "✨"));
+                        const ico = /lite/i.test(m.id) ? "⚡" : (/hydrogen/i.test(m.id) ? "🩵" : (/gemma/i.test(m.id) ? "💎" : "✨"));
                         opt.textContent = `${ico} ${m.name}`;
                         grp.appendChild(opt);
                     });
@@ -1498,7 +1521,7 @@ async function loadRealModelsForKey(force = false) {
             }
         }
     } catch {}
-    return ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-3-27b-it"];
+    return [...FREE_FALLBACK_LIST];
 }
 
 async function callGeminiDirect(model, rawPayload, opts = {}) {
@@ -1507,29 +1530,34 @@ async function callGeminiDirect(model, rawPayload, opts = {}) {
 
     const realIds = await loadRealModelsForKey(false);
     const sel = document.getElementById("rpModelSelect");
-    let chosen = (!model || BAD_MODEL_RE.test(model)) ? (sel?.value || realIds[0]) : model;
-    if (realIds.length && !realIds.includes(chosen)) chosen = realIds[0];
-
     const isFastJson = Boolean(opts.fastJson);
-    if (isFastJson && /pro/i.test(chosen)) {
-        chosen = realIds.find(id => /flash-lite/i.test(id)) || realIds.find(id => /flash/i.test(id)) || chosen;
+    const prefer25 = Boolean(opts.prefer25);
+
+    let pool = [];
+    if (prefer25) {
+        const list25 = ["gemini-2.5-flash", "gemini-2.5-flash-lite", ...realIds.filter(id => /^gemini-2\.5-(flash|flash-lite)/i.test(id))];
+        const restFree = [...realIds.filter(id => !/^gemini-2\.5/i.test(id) && !PAID_OR_PRO_RE.test(id)), ...FREE_FALLBACK_LIST];
+        pool = [...list25, ...restFree].filter((v, i, a) => v && !BAD_MODEL_RE.test(v) && !PAID_OR_PRO_RE.test(v) && a.indexOf(v) === i).slice(0, 8);
+    } else {
+        let chosen = (!model || BAD_MODEL_RE.test(model) || PAID_OR_PRO_RE.test(model)) ? (sel?.value || realIds[0] || FREE_FALLBACK_LIST[0]) : model;
+        if (realIds.length && !realIds.includes(chosen)) chosen = realIds[0];
+        pool = [
+            chosen,
+            ...realIds.filter(id => id !== chosen && !PAID_OR_PRO_RE.test(id)),
+            ...FREE_FALLBACK_LIST
+        ].filter((v, i, a) => v && !BAD_MODEL_RE.test(v) && !PAID_OR_PRO_RE.test(v) && a.indexOf(v) === i).slice(0, 8);
     }
 
-    const pool = [
-        chosen,
-        ...realIds.filter(id => id !== chosen && (/flash/i.test(id) || /gemma-3-27b/i.test(id))),
-        "gemma-3-27b-it"
-    ].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 7);
-
     const now = Date.now(), pairs = [];
-    for (let ki = 0; ki < keys.length; ki++) {
-        for (const m of pool) {
+    for (const m of pool) {
+        for (let ki = 0; ki < keys.length; ki++) {
             if (now >= (cooldownMap.get(`${ki}::${m}`) || 0)) pairs.push({ ki, apiKey: keys[ki], m });
         }
     }
     if (!pairs.length) keys.forEach((apiKey, ki) => pairs.push({ ki, apiKey, m: pool[0] }));
 
     let lastErr = "Lỗi kết nối Google AI.";
+    let forceNoThinking = false;
     for (let idx = 0; idx < pairs.length; idx++) {
         const { ki, apiKey, m } = pairs[idx];
         const payload = JSON.parse(JSON.stringify(rawPayload || {}));
@@ -1555,7 +1583,11 @@ async function callGeminiDirect(model, rawPayload, opts = {}) {
                 { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
                 { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
             ];
-            if (!/pro/i.test(m) || isFastJson) payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+            if (!forceNoThinking && /^gemini-2\.5/i.test(m)) {
+                payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+            } else {
+                delete payload.generationConfig.thinkingConfig;
+            }
         }
 
         const useStream = typeof opts.onStream === "function" && !isFastJson;
@@ -1571,10 +1603,12 @@ async function callGeminiDirect(model, rawPayload, opts = {}) {
                 const errD = await resp.json().catch(() => ({}));
                 const gMsg = errD?.error?.message || "";
                 if (resp.status === 400 && /thinking|response_mime_type|Developer instruction/i.test(gMsg)) {
+                    forceNoThinking = true;
                     if (rawPayload && rawPayload.generationConfig) {
                         delete rawPayload.generationConfig.thinkingConfig;
                         delete rawPayload.generationConfig.responseMimeType;
                     }
+                    lastErr = `[400 • ${m}]: ${gMsg}`;
                     continue;
                 }
                 if (resp.status === 429) {
@@ -1588,8 +1622,8 @@ async function callGeminiDirect(model, rawPayload, opts = {}) {
                     lastErr = `[${resp.status} • ${m}]: ${gMsg}`;
                     continue;
                 }
-                lastErr = `[${resp.status} • Key #${ki + 1}]: ${gMsg || "Key không hợp lệ"}`;
-                if (keys.length > 1 && idx < pairs.length - 1) continue;
+                lastErr = `[${resp.status} • ${m} • Key #${ki + 1}]: ${gMsg || "Key không hợp lệ"}`;
+                if (idx < pairs.length - 1) continue;
                 throw new Error(lastErr);
             }
 
@@ -2119,11 +2153,6 @@ document.getElementById("psSaveBtn").addEventListener("click", () => {
     savePersona({ name: document.getElementById("psNameInput").value.trim(), gender: document.getElementById("psGenderInput").value.trim(), bio: document.getElementById("psBioInput").value.trim() });
     syncAllFrameViews(); showToast("Đã lưu Hồ Sơ Người Chơi! ♡");
 });
-</script>
-<script>
-/* ==========================================================================
-   KHU VƯỜN — PHẦN 3/3: LỊCH SỬ, PHÒNG CHAT, QUÁN QUÀ, CHECK PHONE, MXH, THƯ
-   ========================================================================== */
 
 /* === LỊCH SỬ CHAT & ĐỒNG BỘ CLOUD === */
 const getUserHistoryKey = () => `khuVuon_historySessions_${currentUser.username}`;
@@ -3002,7 +3031,7 @@ document.getElementById("qhOpenGiftBtn").addEventListener("click", async () => {
 document.getElementById("qhOpenPhoneBtn").addEventListener("click", () => { document.getElementById("rpGiftPhoneModal").classList.remove("open"); openPhoneModal(false); });
 document.getElementById("qhOpenSocialBtn").addEventListener("click", () => { document.getElementById("rpGiftPhoneModal").classList.remove("open"); openSocialPage(); });
 
-/* === CHECK PHONE TAI MÈO === */
+/* === CHECK PHONE TAI MÈO (MẶC ĐỊNH DÙNG GEMINI 2.5) === */
 let pApp = "home", pData = null, pBusy = false, pThread = null, pArchIdx = -1, pMusicPaused = false;
 const getPhoneCurKey = c => `khuVuon_charPhone_${currentUser.username}_${c}`;
 const getPhoneHistKey = c => `khuVuon_charPhoneHist_${currentUser.username}_${c}`;
@@ -3129,7 +3158,7 @@ async function fetchPhoneNow() {
         const uName = getActivePlayerName(), recent = rpHistory.filter(m => !(m.role === "model" && String(m.text || "").startsWith("⚠"))).slice(-8).map(m => `${m.role === "user" ? uName : activeRpChar.name}: ${m.text}`).join("\n");
         const prompt = `Mô phỏng điện thoại của "${activeRpChar.name}" theo System Prompt:\n[SYSTEM]: ${currentSystemPrompt}\n[NGƯỜI CHƠI]: ${uName} | [KÝ ỨC]: ${currentRpMemory || "Không"}\n[CHAT GẦN ĐÂY]: ${recent || "(Mới bắt đầu)"}\nYÊU CẦU JSON đầy đủ:\n- "chats": 3 cuộc trò chuyện NPC (KHÔNG có ${uName}, KHÔNG ghi chú trong ngoặc đơn sau tên, "relation":""), mỗi cuộc có "thread" 3 tin. Nếu System Prompt có nhắc NPC mặc định phải giữ 100% tính cách/xưng hô.\n- "social1","social2": mỗi MXH 2 bài; "bookApp": 2 mục; "searches": 3; "notes": 2; "wallet": 1; "calls": 2; "gallery": 2.\n{"timeText":"22:15","signalText":"5G","battery":"78%","dayWeather":"Thứ Bảy • Dịu mát","location":"Địa điểm ngắn","temp":"26°C","mood":"Tâm trạng đúng tính cách","music":{"title":"Tên bài","artist":"Ca sĩ"},"social1":{"appName":"Instagram","iconEmoji":"📸","handle":"@nick","bio":"Bio","stats":"1.2K theo dõi","posts":[{"author":"Tên","time":"1 giờ trước","content":"Nội dung","imageDesc":"Mô tả ảnh","likes":"124","comments":["Cmt 1","Cmt 2"]}]},"social2":{"appName":"Confession","iconEmoji":"🔥","badge":"Hot","posts":[{"author":"Ẩn danh","time":"20 phút trước","tag":"Hot","content":"Nội dung","imageDesc":"","likes":"312","comments":["Cmt 1","Cmt 2"]}]},"bookApp":{"appName":"Nhật ký","badge":"VIP","entries":[{"title":"Tiêu đề","time":"Đêm qua","content":"Nội dung"}]},"chats":[{"sender":"Tên NPC","relation":"","time":"21:40","unread":true,"preview":"Tin mới","thread":[{"from":"npc","time":"21:35","text":"Câu 1"},{"from":"char","time":"21:38","text":"Câu 2"},{"from":"npc","time":"21:40","text":"Câu 3"}]}],"searches":[{"query":"Từ khóa","time":"15 phút trước","reason":"Lý do"}],"notes":[{"title":"Tiêu đề","time":"Hôm nay","content":"Nội dung"}],"wallet":{"name":"Ví","balance":"Số dư","recent":"Giao dịch"},"calls":[{"type":"incoming","contact":"Tên NPC","time":"20:10","status":"Gọi đến 2 phút"}],"gallery":[{"title":"Tên ảnh","desc":"Mô tả","caption":""}]}`;
 
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
         const parsed = parseJsonSafe(reply); if (!parsed || isEmptyPhone(parsed)) throw new Error("Dữ liệu chưa đầy đủ, hãy bấm thử lại!");
         if (Array.isArray(parsed.chats)) parsed.chats.forEach(c => { if (c) { c.sender = stripParens(c.sender) || c.sender; c.relation = ""; } });
         if (Array.isArray(parsed.calls)) parsed.calls.forEach(cl => { if (cl) cl.contact = stripParens(cl.contact) || cl.contact; });
@@ -3157,7 +3186,7 @@ document.getElementById("phWipeBtn").addEventListener("click", () => {
     pData = null; document.getElementById("rpPhoneModal").classList.remove("open"); showToast("Đã xóa dữ liệu máy!");
 });
 
-/* === MẠNG XÃ HỘI === */
+/* === MẠNG XÃ HỘI (MẶC ĐỊNH DÙNG GEMINI 2.5 + CHẶN CHAR CMT TÙY TIỆN) === */
 let activeSocialFilter = "all", socialBusy = false, pendingSharePost = null, expandedReplyKey = "";
 const getSocKey = c => `khuVuon_socialFeed_${currentUser.username}_${c}`;
 const getSocSeedKey = c => `khuVuon_socSeeded_${currentUser.username}_${c}`;
@@ -3259,9 +3288,10 @@ async function generateSocialBatch(isAuto = false) {
     socialBusy = true; btn.disabled = true; btn.querySelector("span").textContent = "Load bài đăng mới...";
     if (!loadFeed(charName).length) document.getElementById("socFeedList").innerHTML = `<div class="soc-box" style="text-align:center;padding:28px 16px;"><img class="kv-cico" data-cico="typing" src="${cleanIcons.typing}" alt=""> Đang tải bảng tin mới của <b>${escapeHtml(charName)}</b>...</div>`;
     try {
-        const allowChar = Math.random() < 0.42;
-        const prompt = `Tạo **3 bài đăng** cho mạng xã hội (${ctx.p1} / ${ctx.p2}) khớp 100% thế giới & thân phận:\n${ctx.text}\nQUY TẮC:\n1. ${allowChar ? `Tối đa 1 bài của ${charName} ("role":"char") NẾU hợp tính cách System Prompt, 2 bài của NPC lạ ("role":"npc").` : `Cả 3 bài đều của 3 NPC khác nhau ("role":"npc"), lần này ${charName} bận nên KHÔNG đăng bài!`}\n2. KHÔNG bịa bài/bình luận dưới tên "${ctx.uName}". KHÔNG ghi chú trong ngoặc đơn sau tên. Nếu có NPC mặc định trong System Prompt giữ 100% thiết lập.\n3. Mỗi bài 4–5 bình luận. JSON: {"posts":[{"role":"npc hoặc char","author":"Tên tự nhiên","handle":"@nick","platform":"${ctx.p1}","time":"Vừa xong","content":"Nội dung","imageDesc":"","likes":64,"comments":[{"role":"npc","author":"Tên","text":"Bình luận"}]}]}`;
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
+        const allowCharPost = Math.random() < 0.35;
+        const allowCharCmt = Math.random() < 0.15;
+        const prompt = `Tạo **3 bài đăng** cho mạng xã hội (${ctx.p1} / ${ctx.p2}) khớp 100% thế giới & thân phận:\n${ctx.text}\nQUY TẮC:\n1. ${allowCharPost ? `Tối đa 1 bài của ${charName} ("role":"char") NẾU hợp tính cách System Prompt, 2 bài của NPC lạ ("role":"npc").` : `Cả 3 bài đều của 3 NPC khác nhau ("role":"npc"), lần này ${charName} bận nên KHÔNG đăng bài!`}\n2. ${allowCharCmt ? `Bình luận dưới bài chủ yếu là NPC.` : `Trong phần bình luận dưới mỗi bài, ${charName} KHÔNG ONLINE nên TUYỆT ĐỐI KHÔNG xuất hiện bình luận của ${charName} (toàn bộ là "role":"npc")!`}\n3. KHÔNG bịa bài/bình luận dưới tên "${ctx.uName}". KHÔNG ghi chú trong ngoặc đơn sau tên.\n4. Mỗi bài 4–5 bình luận. JSON: {"posts":[{"role":"npc hoặc char","author":"Tên tự nhiên","handle":"@nick","platform":"${ctx.p1}","time":"Vừa xong","content":"Nội dung","imageDesc":"","likes":64,"comments":[{"role":"npc","author":"Tên","text":"Bình luận"}]}]}`;
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
         const parsed = parseJsonSafe(reply);
         if (parsed?.posts?.length) {
             const cur = loadFeed(charName);
@@ -3286,9 +3316,9 @@ async function handlePublishPost() {
     feed.unshift({ id: postId, role: "user", author: ctx.uName, handle: `@${safeKey(ctx.uName)}`, platform: ctx.p1, time: "Vừa xong", content: txt, imageDesc: imgDesc, likes: 1, _pending: true, comments: [] });
     saveFeed(charName, feed); renderSocialFeed(); socialBusy = true;
     try {
-        const allowChar = Math.random() < 0.55;
-        const prompt = `${ctx.text}\nNgười chơi (${ctx.uName}) vừa đăng bài lên ${ctx.p1}: "${txt}" ${imgDesc ? `[Ảnh: ${imgDesc}]` : ""}.\nTạo 5–6 bình luận từ NPC${allowChar ? ` (và có thể 1 bình luận của ${charName} nếu hợp tính cách System Prompt)` : ` (lần này ${charName} chưa lướt thấy nên KHÔNG bình luận)`}. KHÔNG bịa tên ${ctx.uName}. KHÔNG ghi ngoặc đơn.\nJSON: {"likes":78,"comments":[{"role":"npc hoặc char","author":"Tên","text":"Bình luận"}]}`;
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
+        const allowChar = Math.random() < 0.20;
+        const prompt = `${ctx.text}\nNgười chơi (${ctx.uName}) vừa đăng bài lên ${ctx.p1}: "${txt}" ${imgDesc ? `[Ảnh: ${imgDesc}]` : ""}.\nTạo 5–6 bình luận từ NPC${allowChar ? ` (và có thể tối đa 1 bình luận ngắn của ${charName} nếu thật sự hợp tính cách)` : ` (${charName} đang bận nên KHÔNG bình luận, toàn bộ là "role":"npc")`}. KHÔNG bịa tên ${ctx.uName}. KHÔNG ghi ngoặc đơn.\nJSON: {"likes":78,"comments":[{"role":"npc","author":"Tên","text":"Bình luận"}]}`;
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
         const parsed = parseJsonSafe(reply), cur = loadFeed(charName), t = cur.find(x => x.id === postId);
         if (t) { t._pending = false; if (parsed) { t.likes = Number(parsed.likes || 42); t.comments = (parsed.comments || []).filter(c => c && c.role !== "user" && !isUserAliasName(c.author)).map(c => ({ role: c.role === "char" ? "char" : "npc", author: stripParens(c.author) || "Bạn mạng", text: c.text || "" })); } saveFeed(charName, cur); }
         renderSocialFeed();
@@ -3301,25 +3331,45 @@ async function handleUserComment(postId, text) {
     post.comments = post.comments || []; post.comments.push({ role: "user", author: ctx.uName, text });
     await saveFeed(charName, feed); renderSocialFeed(); if (!getGoogleKeys().length) return;
     try {
-        const prompt = `${ctx.text}\n[BÀI VIẾT]: ${post.author}: "${post.content}"\nNgười chơi (${ctx.uName}) vừa bình luận: "${text}". Tạo 2–3 phản hồi từ tác giả/NPC (KHÔNG kéo ${charName} vào nếu bài không liên quan). KHÔNG bịa tên ${ctx.uName}.\nJSON: {"replies":[{"role":"npc hoặc char","author":"Tên","text":"Trả lời"}]}`;
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
+        const allowChar = Math.random() < 0.15;
+        const prompt = `${ctx.text}\n[BÀI VIẾT]: ${post.author}: "${post.content}"\nNgười chơi (${ctx.uName}) vừa bình luận: "${text}". Tạo 2–3 phản hồi từ tác giả/NPC (${allowChar ? `nếu bài của ${charName} có thể rep ngắn` : `TUYỆT ĐỐI KHÔNG cho ${charName} vào rep kể cả khi bị @tag`}). KHÔNG bịa tên ${ctx.uName}.\nJSON: {"replies":[{"role":"npc","author":"Tên","text":"Trả lời"}]}`;
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
         const parsed = parseJsonSafe(reply), cur = loadFeed(charName), t = cur.find(x => x.id === postId);
         if (t && parsed?.replies) { parsed.replies.filter(r => r && r.role !== "user" && !isUserAliasName(r.author)).forEach(r => t.comments.push({ role: r.role === "char" ? "char" : "npc", author: stripParens(r.author) || "Bạn mạng", text: r.text || "" })); await saveFeed(charName, cur); renderSocialFeed(); }
     } catch {}
 }
 
-async function summonThreadReplies(postId, cIdx, userReplyText) {
+async function summonThreadReplies(postId, cIdx, userReplyText = null) {
     if (!activeRpChar || socialBusy) return;
-    const charName = activeRpChar.name, ctx = getSocContextText(), feed = loadFeed(charName), post = feed.find(x => x.id === postId), cmt = post?.comments?.[cIdx]; if (!cmt) return;
-    cmt.replies = cmt.replies || [];
-    if (userReplyText) { cmt.replies.push({ role: "user", author: ctx.uName, text: userReplyText }); expandedReplyKey = `${postId}::${cIdx}`; await saveFeed(charName, feed); renderSocialFeed(); }
+    const charName = activeRpChar.name, feed = loadFeed(charName), post = feed.find(x => x.id === postId), cmt = post?.comments?.[cIdx];
+    if (!post || !cmt) return;
+    cmt.replies = Array.isArray(cmt.replies) ? cmt.replies : [];
+    const uName = getActivePlayerName();
+    if (userReplyText) {
+        cmt.replies.push({ role: "user", author: uName, text: userReplyText });
+        expandedReplyKey = `${postId}::${cIdx}`;
+        await saveFeed(charName, feed);
+        renderSocialFeed();
+    }
     if (!getGoogleKeys().length) { openPlayerKeyModal(); return showToast("Nhập Key Google AI trước nhé!"); }
     socialBusy = true;
+    expandedReplyKey = `${postId}::${cIdx}`;
+    showToast("⏳ Đang tải phản hồi...");
     try {
-        const prompt = `${ctx.text}\n[BÀI]: ${post.author}: "${post.content}"\n[BÌNH LUẬN]: ${cmt.author}: "${cmt.text}"\n${userReplyText ? `[${ctx.uName} VỪA TRẢ LỜI]: "${userReplyText}"` : "Hãy để mọi người đối đáp qua lại dưới bình luận này."}\nTạo 2–3 phản hồi. KHÔNG bịa tên ${ctx.uName}. KHÔNG ghi ngoặc đơn.\nJSON: {"replies":[{"role":"npc hoặc char","author":"Tên","text":"Nội dung"}]}`;
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
-        const parsed = parseJsonSafe(reply), cur = loadFeed(charName), tCmt = cur.find(x => x.id === postId)?.comments?.[cIdx];
-        if (tCmt && parsed?.replies) { tCmt.replies = tCmt.replies || []; parsed.replies.filter(r => r && r.role !== "user" && !isUserAliasName(r.author)).forEach(r => tCmt.replies.push({ role: r.role === "char" ? "char" : "npc", author: stripParens(r.author) || "Bạn mạng", text: r.text || "" })); await saveFeed(charName, cur); expandedReplyKey = `${postId}::${cIdx}`; renderSocialFeed(); }
+        const ctx = getSocContextText();
+        const existingReplies = cmt.replies.map(r => `${r.author}: ${r.text}`).join("\n");
+        const allowChar = Math.random() < 0.15;
+        const prompt = `${ctx.text}\n[BÀI ĐĂNG]: ${post.author}: "${post.content}"\n[BÌNH LUẬN GỐC]: ${cmt.author}: "${cmt.text}"\n${existingReplies ? `[CÁC REP ĐÃ CÓ]:\n${existingReplies}\n` : ""}${userReplyText ? `[${uName} VỪA TRẢ LỜI]: "${userReplyText}"\n` : ""}\nHãy tạo 2-3 câu trả lời tiếp theo từ các NPC trong cộng đồng đối đáp qua lại tự nhiên dưới bình luận này (${allowChar ? `nếu hợp mới để ${charName} rep` : `TUYỆT ĐỐI KHÔNG cho ${charName} xuất hiện kể cả khi bị @tag, toàn bộ là "role":"npc"`}). KHÔNG ghi chú trong ngoặc đơn sau tên. KHÔNG giả danh ${uName}.\nJSON: {"replies":[{"role":"npc","author":"Tên tự nhiên","text":"Nội dung trả lời"}]}`;
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
+        const parsed = parseJsonSafe(reply), curFeed = loadFeed(charName), tCmt = curFeed.find(x => x.id === postId)?.comments?.[cIdx];
+        if (tCmt && parsed?.replies) {
+            tCmt.replies = Array.isArray(tCmt.replies) ? tCmt.replies : [];
+            parsed.replies.filter(r => r && r.role !== "user" && !isUserAliasName(r.author)).forEach(r => tCmt.replies.push({ role: r.role === "char" ? "char" : "npc", author: stripParens(r.author) || "Bạn mạng", text: r.text || "" }));
+            await saveFeed(charName, curFeed);
+            expandedReplyKey = `${postId}::${cIdx}`;
+            renderSocialFeed();
+            showToast("✨ Đã tải thêm phản hồi!");
+        }
     } catch (e) { showToast("⚠ " + e.message); }
     finally { socialBusy = false; }
 }
@@ -3330,8 +3380,8 @@ async function summonMoreNpc(postId, btn) {
     const charName = activeRpChar.name, ctx = getSocContextText(), feed = loadFeed(charName), post = feed.find(x => x.id === postId); if (!post) return;
     socialBusy = true; btn.disabled = true; btn.textContent = "Đang gọi NPC...";
     try {
-        const prompt = `${ctx.text}\n[BÀI]: ${post.author}: "${post.content}"\nTạo thêm 3–4 bình luận NPC mới rôm rả. KHÔNG bịa tên ${ctx.uName}. JSON: {"extraLikes":15,"comments":[{"role":"npc","author":"Tên","text":"Bình luận"}]}`;
-        const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true });
+        const prompt = `${ctx.text}\n[BÀI]: ${post.author}: "${post.content}"\nTạo thêm 3–4 bình luận NPC mới rôm rả (KHÔNG cho ${charName} bình luận, toàn bộ là "role":"npc"). KHÔNG bịa tên ${ctx.uName}. JSON: {"extraLikes":15,"comments":[{"role":"npc","author":"Tên","text":"Bình luận"}]}`;
+        const { reply } = await callGeminiDirect("gemini-2.5-flash", { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, { fastJson: true, prefer25: true });
         const parsed = parseJsonSafe(reply), cur = loadFeed(charName), t = cur.find(x => x.id === postId);
         if (t && parsed) { t.likes = Number(t.likes || 0) + Number(parsed.extraLikes || 12); t.comments = t.comments || []; (parsed.comments || []).filter(c => c && c.role !== "user" && !isUserAliasName(c.author)).forEach(c => t.comments.push({ role: "npc", author: stripParens(c.author) || "Bạn mạng", text: c.text || "" })); await saveFeed(charName, cur); }
         renderSocialFeed();
@@ -3370,6 +3420,18 @@ document.getElementById("spConfirmSendBtn").addEventListener("click", () => {
 document.getElementById("kvLetterPetalBg").style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g opacity="0.5"><path d="M310,30 C325,18 345,28 335,44 C328,56 312,50 310,30Z" fill="#f472b6"/><path d="M260,75 C278,55 292,70 280,92 C270,104 256,95 260,75Z" fill="#f9a8d4"/><path d="M120,45 C135,35 145,48 134,58 C124,66 114,56 120,45Z" fill="#fbcfe8"/><path d="M210,125 C228,110 242,126 228,144 C216,156 202,140 210,125Z" fill="#f472b6"/><path d="M165,210 C182,195 194,210 180,228 C168,240 156,224 165,210Z" fill="#f472b6"/><path d="M195,300 C212,282 228,298 214,322 C202,336 188,318 195,300Z" fill="#ec4899"/></g></svg>')}")`;
 const STAGE_LABELS = { 1: "🤍 Giai đoạn 1: Khách sáo & Mới quen", 2: "🌿 Giai đoạn 2: Quen thuộc & Bạn bè", 3: "🌸 Giai đoạn 3: Mập mờ & Rung động", 4: "💖 Giai đoạn 4: Thâm tình sâu đậm" };
 
+function cleanLetterContent(raw) {
+    if (!raw) return "";
+    let text = String(raw).trim();
+    const quoteMatch = text.match(/["”]([^"”]{10,})["”]/);
+    if (quoteMatch && quoteMatch[1]) return quoteMatch[1].trim();
+    if (text.includes("]")) text = text.split("]").pop().trim();
+    text = text.replace(/^[A-Za-zÀ-ỹ\s]+:\s*/, "");
+    text = text.replace(/Địa điểm:[\s\S]*?Thời tiết:[^\n]*\n+/gi, "");
+    text = text.replace(/\*[^*]*\*/g, "");
+    return text.replace(/["”]/g, "").trim();
+}
+
 async function openDailyLetter() {
     const modal = document.getElementById("dailyLetterModal"), avtSlot = document.getElementById("kvLetterAvt"), titleEl = document.getElementById("kvLetterTitle"), subEl = document.getElementById("kvLetterSub"), bodyEl = document.getElementById("kvLetterBody"), giftBox = document.getElementById("kvLetterGift");
     avtSlot.innerHTML = `<img class="kv-cico" data-cico="letter" src="${cleanIcons.letter}" style="width:40px;height:40px;" alt="">`;
@@ -3378,6 +3440,7 @@ async function openDailyLetter() {
 
     const storeKey = `khuVuon_letterData_${safeKey(currentUser.username)}`, today = new Date().toDateString();
     let data = null; try { data = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch {}
+    if (data && /Địa điểm:|Thời gian:|Thời tiết:/i.test(data.content || "")) { localStorage.removeItem(storeKey); data = null; }
     if (!data || data.date !== today) {
         const sessions = getUserSessions(), hasAct = activeRpChar && rpHistory.length > 1;
         if (!sessions.length && !hasAct) {
@@ -3390,9 +3453,10 @@ async function openDailyLetter() {
                 try {
                     const recent = msgs.slice(-6).map(m => `${m.role === "user" ? uName : tChar.name}: ${m.text}`).join("\n");
                     const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, {
-                        contents: [{ role: "user", parts: [{ text: `Nhập vai "${tChar.name}" viết 1 lá thư ngắn (3-4 câu) gửi cho "${uName}" đúng bối cảnh System Prompt (${tChar.systemPrompt || ""}), mức độ tình cảm: ${STAGE_LABELS[stage]}.\nChat gần nhất:\n${recent}\nChỉ viết nội dung thư bằng tiếng Việt.` }] }]
+                        contents: [{ role: "user", parts: [{ text: `Nhập vai "${tChar.name}" viết 1 lá thư ngắn (3-4 câu) gửi cho "${uName}" đúng bối cảnh System Prompt (${tChar.systemPrompt || ""}), mức độ tình cảm: ${STAGE_LABELS[stage]}.\nChat gần nhất:\n${recent}\nCẤM viết Địa điểm, Thời tiết, CẤM dẫn truyện ngôi thứ 3. Chỉ viết nội dung thư bằng tiếng Việt.` }] }]
                     }, { fastJson: true });
-                    if (reply) content = reply;
+                    const cleaned = cleanLetterContent(reply);
+                    if (cleaned) content = cleaned;
                 } catch {}
             }
             data = { date: today, hasLetter: true, claimed: false, charName: tChar.name, charImage: tChar.image || "", stageNum: stage, stageLabel: STAGE_LABELS[stage], content, giftCoins: 20 + stage * 10 };
@@ -3496,218 +3560,5 @@ loadRealModelsForKey(true);
     } catch {}
 })();
 </script>
-   <script>
-/* === PATCH FIX: CHẶN CHAR TỰ Ý CMT + FIX HIỂN THỊ NÚT XEM REP TIẾP === */
-(function fixSocialCharAndReplyThreads() {
-    const stripParens = s => String(s || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
-
-    /* 1. Ép chặt AI: 80% trường hợp Char KHÔNG ĐƯỢC vào bình luận (kể cả có bị tag tên) */
-    const _prevCallGemini = callGeminiDirect;
-    callGeminiDirect = async function(model, payload, opts = {}) {
-        try {
-            const parts = payload?.contents?.[0]?.parts;
-            let raw = parts?.[0]?.text;
-            if (typeof raw === "string" && (raw.includes("[THÂN PHẬN & SYSTEM PROMPT CỦA CHAR]") || raw.includes("mạng xã hội"))) {
-                const charName = typeof activeRpChar !== "undefined" && activeRpChar ? activeRpChar.name : "";
-                
-                // Tỷ lệ chỉ 15% Char mới vào cmt, còn lại 85% cấm tiệt
-                const allowChar = Math.random() < 0.15;
-                
-                let strictRule = `\n\n[QUY TẮC CỰC KỲ QUAN TRỌNG VỀ BÌNH LUẬN CỦA CHAR]:\n`;
-                if (!allowChar && charName) {
-                    strictRule += `- Nhân vật chính (${charName}) hiện tại ĐANG BẬN/KHÔNG ONLINE, TUYỆT ĐỐI KHÔNG xuất hiện trong bình luận hay rep của lượt này (KỂ CẢ CÓ AI ĐÓ @TAG TÊN ${charName} CŨNG CẤM KHÔNG ĐƯỢC REP!). Toàn bộ bình luận phải là "role": "npc" từ bạn bè, người qua đường trong cộng đồng tự nói với nhau!\n`;
-                } else {
-                    strictRule += `- Chỉ cho ${charName} xuất hiện nếu thật sự cực kỳ cần thiết và phải giữ đúng 100% tính cách kiêu/lạnh lùng/ngắn gọn.\n`;
-                }
-                strictRule += `- KHÔNG ghi chú trong ngoặc đơn sau tên. KHÔNG giả danh người chơi.\n`;
-                parts[0].text = raw + strictRule;
-            }
-        } catch {}
-        return await _prevCallGemini(model, payload, opts);
-    };
-
-    /* 2. Sửa tận gốc nút "Xem mọi người rep tiếp" để bấm là hiện ngay lập tức */
-    window.summonThreadReplies = async function(postId, cIdx, userReplyText = null) {
-        if (!activeRpChar || socialBusy) return;
-        const charName = activeRpChar.name;
-        const feed = loadFeed(charName);
-        const post = feed.find(x => x.id === postId);
-        const cmt = post?.comments?.[cIdx];
-        if (!post || !cmt) return;
-
-        cmt.replies = Array.isArray(cmt.replies) ? cmt.replies : [];
-        const p = typeof getPersona === "function" ? getPersona() : {};
-        const uName = (p.name || currentUser.name || "Bạn").trim();
-
-        if (userReplyText) {
-            cmt.replies.push({ role: "user", author: uName, text: userReplyText });
-            expandedReplyKey = `${postId}::${cIdx}`;
-            await saveFeed(charName, feed);
-            renderSocialFeed();
-        }
-
-        if (!getGoogleKeys().length) {
-            openPlayerKeyModal();
-            return showToast("Hãy nhập Key Google AI trước nhé!");
-        }
-
-        socialBusy = true;
-        expandedReplyKey = `${postId}::${cIdx}`;
-        showToast("⏳ Đang tải phản hồi...");
-
-        try {
-            const ctx = getSocContextText();
-            const existingReplies = cmt.replies.map(r => `${r.author}: ${r.text}`).join("\n");
-            
-            const prompt = `${ctx.text}\n[BÀI ĐĂNG]: ${post.author}: "${post.content}"\n[BÌNH LUẬN GỐC]: ${cmt.author}: "${cmt.text}"\n${existingReplies ? `[CÁC REP ĐÃ CÓ]:\n${existingReplies}\n` : ""}${userReplyText ? `[${uName} VỪA TRẢ LỜI]: "${userReplyText}"\n` : ""}\nHãy tạo 2-3 câu trả lời tiếp theo từ các NPC khác trong cộng đồng đối đáp qua lại tự nhiên dưới bình luận này (KHÔNG cho ${charName} vào nếu không thật sự cần thiết). KHÔNG ghi chú trong ngoặc đơn sau tên. KHÔNG giả danh ${uName}.\nTrả về JSON: {"replies":[{"role":"npc","author":"Tên tự nhiên","text":"Nội dung trả lời"}]}`;
-
-            const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, {
-                contents: [{ role: "user", parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: "application/json" }
-            }, { fastJson: true });
-
-            const parsed = parseJsonSafe(reply);
-            const curFeed = loadFeed(charName);
-            const curPost = curFeed.find(x => x.id === postId);
-            const curCmt = curPost?.comments?.[cIdx];
-
-            if (curCmt && parsed?.replies) {
-                curCmt.replies = Array.isArray(curCmt.replies) ? curCmt.replies : [];
-                parsed.replies
-                    .filter(r => r && r.role !== "user" && !isUserAliasName(r.author))
-                    .forEach(r => {
-                        curCmt.replies.push({
-                            role: r.role === "char" ? "char" : "npc",
-                            author: stripParens(r.author) || "Bạn mạng",
-                            text: r.text || ""
-                        });
-                    });
-                await saveFeed(charName, curFeed);
-                expandedReplyKey = `${postId}::${cIdx}`;
-                renderSocialFeed();
-                showToast("✨ Đã tải thêm phản hồi!");
-            }
-        } catch (e) {
-            showToast("⚠ " + e.message);
-        } finally {
-            socialBusy = false;
-        }
-    };
-})();
-</script>
-<script>
-/* === FIX TRIỆT ĐỂ: CẮT SẠCH ĐỊA ĐIỂM/DẪN TRUYỆN + ÉP GIAI ĐOẠN 2 BẠN BÈ === */
-(function fixLetterCutFormatting() {
-    const REAL_STAGES = {
-        1: "🤍 Giai đoạn 1: Mới quen & Xã giao",
-        2: "🌿 Giai đoạn 2: Bạn bè & Oan gia thân thiết",
-        3: "🌸 Giai đoạn 3: Mập mờ & Rung động",
-        4: "💖 Giai đoạn 4: Thâm tình sâu đậm"
-    };
-
-    // Hàm dùng kéo cắt sạch mọi thứ râu ria, chỉ lấy đúng lời thoại của Char
-    function cleanLetterContent(raw) {
-        if (!raw) return "";
-        let text = String(raw).trim();
-
-        // 1. Nếu có đoạn trích thoại trong ngoặc kép: Gia Huy: "..." hoặc "..."
-        const quoteMatch = text.match(/["”]([^"”]{10,})["”]/);
-        if (quoteMatch && quoteMatch[1]) {
-            return quoteMatch[1].trim();
-        }
-
-        // 2. Nếu AI có ghi [Messenger...] hoặc Gia Huy: ...
-        if (text.includes("]")) {
-            text = text.split("]").pop().trim();
-        }
-        text = text.replace(/^[A-Za-zÀ-ỹ\s]+:\s*/, ""); // Xoá "Gia Huy: "
-
-        // 3. Cắt bỏ Địa điểm, Thời gian, Thời tiết nếu còn sót
-        text = text.replace(/Địa điểm:[\s\S]*?Thời tiết:[^\n]*\n+/gi, "");
-        text = text.replace(/\*[^*]*\*/g, ""); // Xoá đoạn miêu tả hành động trong dấu sao *...*
-
-        return text.replace(/["”]/g, "").trim();
-    }
-
-    // Ghi đè hàm kiểm tra thư tay
-    window.checkOrBuildTodayLetter = async function() {
-        const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
-        const todayStr = new Date().toDateString();
-        const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
-
-        // Đọc dữ liệu nếu đã có
-        let stored = null;
-        try { stored = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch {}
-
-        // Nếu thư trong máy bị dính chữ "Địa điểm" hoặc bị ép Giai đoạn 4 sai -> XÓA NGAY ĐỂ LÀM LẠI
-        if (stored && (stored.stageNum === 4 || /Địa điểm:|Thời gian:|Thời tiết:/i.test(stored.content || ""))) {
-            localStorage.removeItem(storeKey);
-            stored = null;
-        }
-
-        if (stored && stored.date === todayStr) return stored;
-
-        const sessions = typeof getUserSessions === "function" ? getUserSessions() : [];
-        const hasActive = typeof activeRpChar !== "undefined" && activeRpChar && Array.isArray(rpHistory) && rpHistory.length > 1;
-        if (!sessions.length && !hasActive) {
-            return { date: todayStr, hasLetter: false, emptyNote: "Hôm nay chưa có thư gửi đến bạn đâu nhé! ♡" };
-        }
-
-        const targetName = hasActive ? activeRpChar.name : sessions[0].charName;
-        const targetChar = (typeof MY_CHARACTERS !== "undefined" && MY_CHARACTERS.find(c => c.name === targetName))
-            || (hasActive ? activeRpChar : { name: tName, image: sessions[0].charImage || "" });
-        const msgs = hasActive ? rpHistory : (sessions.find(s => s.charName === targetName)?.messages || []);
-        const uName = getActivePlayerName();
-        const recentText = msgs.slice(-8).map(m => `${m.role === "user" ? uName : targetChar.name}: ${m.text}`).join("\n");
-
-        // Ép giai đoạn chuẩn: Nếu xưng mày/tao/bún chả/ông/bà -> CHẮC CHẮN LÀ GIAI ĐOẠN 2 (BẠN BÈ)
-        let stageNum = 2;
-        if (recentText && !/mày|tao|con heo|thằng|lão/i.test(recentText)) {
-            stageNum = msgs.length < 6 ? 1 : (msgs.length < 20 ? 2 : 3);
-        }
-
-        // Tỷ lệ nhận thư (hôm có hôm không)
-        const chance = stageNum === 1 ? 0.35 : 0.65;
-        if (Math.random() > chance) {
-            const emptyObj = { date: todayStr, hasLetter: false, emptyNote: `${targetChar.name} hôm nay bận việc nên chưa gửi thư cho bạn. Ghé trò chuyện thêm nhé! ♡` };
-            localStorage.setItem(storeKey, JSON.stringify(emptyObj));
-            return emptyObj;
-        }
-
-        let body = "";
-        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
-        if (apiKey && typeof callGeminiDirect === "function") {
-            try {
-                const prompt = `Bạn là ${targetChar.name}. Hãy viết MỘT LỜI NHẮN NGẮN (2-3 câu) để lại cho bạn thân là ${uName}.
-[TÍNH CÁCH]: ${targetChar.systemPrompt || ""}
-[CHAT GẦN ĐÂY]: ${recentText}
-QUY TẮC: CẤM viết Địa điểm, Thời tiết, CẤM dẫn truyện ngôi thứ 3. CHỈ VIẾT LỜI CỦA BẠN (xưng mày - tao tự nhiên, cấm sến).`;
-                const r = await callGeminiDirect("gemini-2.5-flash-lite", { contents: [{ role: "user", parts: [{ text: prompt }] }] }, { fastJson: true });
-                body = cleanLetterContent(r.reply || "");
-            } catch {}
-        }
-
-        if (!body) {
-            // Nếu AI lỗi hoặc không gọi được -> Báo không có thư, KHÔNG tự bịa văn mẫu
-            return { date: todayStr, hasLetter: false, emptyNote: `${targetChar.name} hôm nay chưa kịp viết thư cho bạn rồi!` };
-        }
-
-        const newLetter = {
-            date: todayStr,
-            hasLetter: true,
-            claimed: false,
-            charName: targetChar.name,
-            charImage: targetChar.image || "",
-            stageNum: 2, // Ép chuẩn giai đoạn Bạn Bè
-            stageLabel: REAL_STAGES[2],
-            content: body,
-            giftCoins: 40
-        };
-        localStorage.setItem(storeKey, JSON.stringify(newLetter));
-        return newLetter;
-    };
-})();
-</script>
-  
 </body>
 </html>
