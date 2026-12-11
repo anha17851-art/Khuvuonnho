@@ -3596,93 +3596,118 @@ loadRealModelsForKey(true);
 })();
 </script>
 <script>
-/* === PATCH FIX: THƯ TAY CHUẨN XÁC — KHÔNG DỰ PHÒNG + KHÔNG TIỂU THUYẾT === */
-(function fixLetterStrictNoFallback() {
-    const STAGE_NAMES = {
+/* === FIX TRIỆT ĐỂ: CẮT SẠCH ĐỊA ĐIỂM/DẪN TRUYỆN + ÉP GIAI ĐOẠN 2 BẠN BÈ === */
+(function fixLetterCutFormatting() {
+    const REAL_STAGES = {
         1: "🤍 Giai đoạn 1: Mới quen & Xã giao",
         2: "🌿 Giai đoạn 2: Bạn bè & Oan gia thân thiết",
         3: "🌸 Giai đoạn 3: Mập mờ & Rung động",
-        4: "💖 Giai đoạn 4: Thâm tình & Yêu sâu đậm"
+        4: "💖 Giai đoạn 4: Thâm tình sâu đậm"
     };
 
-    // 1. Ép xóa ngay lá thư cũ bị lỗi định dạng dài dòng hoặc sai giai đoạn 4
-    const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
-    const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
-    try {
-        const old = JSON.parse(localStorage.getItem(storeKey) || "null");
-        if (old && (old.stageNum === 4 || (old.content && /Địa điểm:|Thời gian:|Thời tiết:|Sau khi quay về|Nội dung lá thư/i.test(old.content)))) {
-            localStorage.removeItem(storeKey);
+    // Hàm dùng kéo cắt sạch mọi thứ râu ria, chỉ lấy đúng lời thoại của Char
+    function cleanLetterContent(raw) {
+        if (!raw) return "";
+        let text = String(raw).trim();
+
+        // 1. Nếu có đoạn trích thoại trong ngoặc kép: Gia Huy: "..." hoặc "..."
+        const quoteMatch = text.match(/["”]([^"”]{10,})["”]/);
+        if (quoteMatch && quoteMatch[1]) {
+            return quoteMatch[1].trim();
         }
-    } catch {}
 
-    // 2. Nhận diện đúng Bạn Bè / Oan Gia
-    window.analyzeStage = async function(char, recentText, msgCount, personaText) {
-        if (recentText && /mày|tao|con heo|thằng|lão|ông|bà|bún chả/i.test(recentText)) return 2;
-        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
-        if (apiKey && (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) && typeof callGeminiDirect === "function") {
-            try {
-                const prompt = `Phân tích quan hệ giữa "${char.name}" và người chơi:
-[CHAT GẦN ĐÂY]: ${recentText}
-QUY TẮC: Nếu xưng mày-tao, bạn bè, cùng lớp, trêu chọc -> BẮT BUỘC CHỌN 2.
-Chỉ trả về 1 con số: 1 (Mới quen), 2 (Bạn bè/Oan gia), 3 (Mập mờ), 4 (Yêu sâu đậm).`;
-                const r = await callGeminiDirect("gemini-2.5-flash-lite", { 
-                    contents: [{ role: "user", parts: [{ text: prompt }] }] 
-                }, { fastJson: true });
-                const n = parseInt((r.reply || "").match(/[1-4]/)?.[0] || "0", 10);
-                if (n >= 1 && n <= 4) return n;
-            } catch {}
+        // 2. Nếu AI có ghi [Messenger...] hoặc Gia Huy: ...
+        if (text.includes("]")) {
+            text = text.split("]").pop().trim();
         }
-        return 2;
-    };
+        text = text.replace(/^[A-Za-zÀ-ỹ\s]+:\s*/, ""); // Xoá "Gia Huy: "
 
-    // 3. Chỉ viết khi AI tạo được mẩu giấy nhắn (2-4 câu). Lỗi hoặc mạng yếu = KHÔNG CÓ THƯ, KHÔNG TỰ BỊA VĂN DỰ PHÒNG!
-    window.generateLetterBody = async function(char, stageNum, recentText, uName, pDesc) {
-        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
-        if (apiKey && (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) && typeof callGeminiDirect === "function") {
-            try {
-                const prompt = 
-`Bạn đang nhập vai "${char.name}". Hãy viết một LỜI NHẮN TAY / MẨU GIẤY NOTE NGẮN (2 đến 4 câu) gửi cho "${uName}".
-[TÍNH CÁCH NHÂN VẬT]: ${char.systemPrompt || ""}
-[HỒ SƠ NGƯỜI CHƠI]: ${pDesc}
-[MỐI QUAN HỆ]: ${STAGE_NAMES[stageNum]}
-[CHAT GẦN ĐÂY]:
-${recentText || "(Chưa có nhiều hội thoại)"}
+        // 3. Cắt bỏ Địa điểm, Thời gian, Thời tiết nếu còn sót
+        text = text.replace(/Địa điểm:[\s\S]*?Thời tiết:[^\n]*\n+/gi, "");
+        text = text.replace(/\*[^*]*\*/g, ""); // Xoá đoạn miêu tả hành động trong dấu sao *...*
 
-QUY TẮC BẮT BUỘC:
-1. CẤM TUYỆT ĐỐI viết "Địa điểm:", "Thời gian:", "Thời tiết:".
-2. CẤM TUYỆT ĐỐI viết ngôi thứ ba dẫn truyện (CẤM: "Hắn ném...", "Sau khi về...", "Nội dung lá thư:").
-3. CHỈ VIẾT LỜI NHẮN TRỰC TIẾP của "${char.name}" (như tờ giấy note ngắn dặn dò/trêu chọc).
-4. Giữ đúng xưng hô của nhân vật (bạn bè mày-tao thì xưng mày-tao, không được sến).`;
+        return text.replace(/["”]/g, "").trim();
+    }
 
-                const r = await callGeminiDirect("gemini-2.5-flash-lite", { 
-                    contents: [{ role: "user", parts: [{ text: prompt }] }] 
-                }, { fastJson: true });
-                
-                if (r.reply) {
-                    let clean = r.reply
-                        .replace(/^(Bức thư:|Thư gửi .*?:|Lời nhắn:|Nội dung lá thư tay:)/i, "")
-                        .replace(/“|”|"/g, "")
-                        .trim();
-                    if (clean.includes("Nội dung lá thư tay:")) clean = clean.split("Nội dung lá thư tay:").pop().trim();
-                    if (clean.length > 5) return clean;
-                }
-            } catch {}
-        }
-        // Không gọi được AI -> Trả về rỗng để hệ thống báo "Hôm nay chưa có thư", tuyệt đối không dùng văn mẫu!
-        return null;
-    };
-
-    // 4. Cập nhật hàm tạo thư: Nếu không có nội dung thì báo Chưa có thư
-    const _origCheckLetter = checkOrBuildTodayLetter;
+    // Ghi đè hàm kiểm tra thư tay
     window.checkOrBuildTodayLetter = async function() {
-        const res = await _origCheckLetter();
-        if (res && res.hasLetter && !res.content) {
-            res.hasLetter = false;
-            res.emptyNote = `${res.charName || "Người ấy"} hôm nay bận việc nên chưa gửi thư cho bạn. Hãy ghé trò chuyện thêm nhé! ♡`;
+        const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
+        const todayStr = new Date().toDateString();
+        const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
+
+        // Đọc dữ liệu nếu đã có
+        let stored = null;
+        try { stored = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch {}
+
+        // Nếu thư trong máy bị dính chữ "Địa điểm" hoặc bị ép Giai đoạn 4 sai -> XÓA NGAY ĐỂ LÀM LẠI
+        if (stored && (stored.stageNum === 4 || /Địa điểm:|Thời gian:|Thời tiết:/i.test(stored.content || ""))) {
+            localStorage.removeItem(storeKey);
+            stored = null;
         }
-        return res;
+
+        if (stored && stored.date === todayStr) return stored;
+
+        const sessions = typeof getUserSessions === "function" ? getUserSessions() : [];
+        const hasActive = typeof activeRpChar !== "undefined" && activeRpChar && Array.isArray(rpHistory) && rpHistory.length > 1;
+        if (!sessions.length && !hasActive) {
+            return { date: todayStr, hasLetter: false, emptyNote: "Hôm nay chưa có thư gửi đến bạn đâu nhé! ♡" };
+        }
+
+        const targetName = hasActive ? activeRpChar.name : sessions[0].charName;
+        const targetChar = (typeof MY_CHARACTERS !== "undefined" && MY_CHARACTERS.find(c => c.name === targetName))
+            || (hasActive ? activeRpChar : { name: tName, image: sessions[0].charImage || "" });
+        const msgs = hasActive ? rpHistory : (sessions.find(s => s.charName === targetName)?.messages || []);
+        const uName = getActivePlayerName();
+        const recentText = msgs.slice(-8).map(m => `${m.role === "user" ? uName : targetChar.name}: ${m.text}`).join("\n");
+
+        // Ép giai đoạn chuẩn: Nếu xưng mày/tao/bún chả/ông/bà -> CHẮC CHẮN LÀ GIAI ĐOẠN 2 (BẠN BÈ)
+        let stageNum = 2;
+        if (recentText && !/mày|tao|con heo|thằng|lão/i.test(recentText)) {
+            stageNum = msgs.length < 6 ? 1 : (msgs.length < 20 ? 2 : 3);
+        }
+
+        // Tỷ lệ nhận thư (hôm có hôm không)
+        const chance = stageNum === 1 ? 0.35 : 0.65;
+        if (Math.random() > chance) {
+            const emptyObj = { date: todayStr, hasLetter: false, emptyNote: `${targetChar.name} hôm nay bận việc nên chưa gửi thư cho bạn. Ghé trò chuyện thêm nhé! ♡` };
+            localStorage.setItem(storeKey, JSON.stringify(emptyObj));
+            return emptyObj;
+        }
+
+        let body = "";
+        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
+        if (apiKey && typeof callGeminiDirect === "function") {
+            try {
+                const prompt = `Bạn là ${targetChar.name}. Hãy viết MỘT LỜI NHẮN NGẮN (2-3 câu) để lại cho bạn thân là ${uName}.
+[TÍNH CÁCH]: ${targetChar.systemPrompt || ""}
+[CHAT GẦN ĐÂY]: ${recentText}
+QUY TẮC: CẤM viết Địa điểm, Thời tiết, CẤM dẫn truyện ngôi thứ 3. CHỈ VIẾT LỜI CỦA BẠN (xưng mày - tao tự nhiên, cấm sến).`;
+                const r = await callGeminiDirect("gemini-2.5-flash-lite", { contents: [{ role: "user", parts: [{ text: prompt }] }] }, { fastJson: true });
+                body = cleanLetterContent(r.reply || "");
+            } catch {}
+        }
+
+        if (!body) {
+            // Nếu AI lỗi hoặc không gọi được -> Báo không có thư, KHÔNG tự bịa văn mẫu
+            return { date: todayStr, hasLetter: false, emptyNote: `${targetChar.name} hôm nay chưa kịp viết thư cho bạn rồi!` };
+        }
+
+        const newLetter = {
+            date: todayStr,
+            hasLetter: true,
+            claimed: false,
+            charName: targetChar.name,
+            charImage: targetChar.image || "",
+            stageNum: 2, // Ép chuẩn giai đoạn Bạn Bè
+            stageLabel: REAL_STAGES[2],
+            content: body,
+            giftCoins: 40
+        };
+        localStorage.setItem(storeKey, JSON.stringify(newLetter));
+        return newLetter;
     };
 })();
-</script>  
+</script>
+  
 </body>
 </html>
