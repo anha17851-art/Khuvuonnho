@@ -3496,5 +3496,168 @@ loadRealModelsForKey(true);
     } catch {}
 })();
 </script>
+   <script>
+/* === PATCH FIX: CHẶN CHAR TỰ Ý CMT + FIX HIỂN THỊ NÚT XEM REP TIẾP === */
+(function fixSocialCharAndReplyThreads() {
+    const stripParens = s => String(s || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+
+    /* 1. Ép chặt AI: 80% trường hợp Char KHÔNG ĐƯỢC vào bình luận (kể cả có bị tag tên) */
+    const _prevCallGemini = callGeminiDirect;
+    callGeminiDirect = async function(model, payload, opts = {}) {
+        try {
+            const parts = payload?.contents?.[0]?.parts;
+            let raw = parts?.[0]?.text;
+            if (typeof raw === "string" && (raw.includes("[THÂN PHẬN & SYSTEM PROMPT CỦA CHAR]") || raw.includes("mạng xã hội"))) {
+                const charName = typeof activeRpChar !== "undefined" && activeRpChar ? activeRpChar.name : "";
+                
+                // Tỷ lệ chỉ 15% Char mới vào cmt, còn lại 85% cấm tiệt
+                const allowChar = Math.random() < 0.15;
+                
+                let strictRule = `\n\n[QUY TẮC CỰC KỲ QUAN TRỌNG VỀ BÌNH LUẬN CỦA CHAR]:\n`;
+                if (!allowChar && charName) {
+                    strictRule += `- Nhân vật chính (${charName}) hiện tại ĐANG BẬN/KHÔNG ONLINE, TUYỆT ĐỐI KHÔNG xuất hiện trong bình luận hay rep của lượt này (KỂ CẢ CÓ AI ĐÓ @TAG TÊN ${charName} CŨNG CẤM KHÔNG ĐƯỢC REP!). Toàn bộ bình luận phải là "role": "npc" từ bạn bè, người qua đường trong cộng đồng tự nói với nhau!\n`;
+                } else {
+                    strictRule += `- Chỉ cho ${charName} xuất hiện nếu thật sự cực kỳ cần thiết và phải giữ đúng 100% tính cách kiêu/lạnh lùng/ngắn gọn.\n`;
+                }
+                strictRule += `- KHÔNG ghi chú trong ngoặc đơn sau tên. KHÔNG giả danh người chơi.\n`;
+                parts[0].text = raw + strictRule;
+            }
+        } catch {}
+        return await _prevCallGemini(model, payload, opts);
+    };
+
+    /* 2. Sửa tận gốc nút "Xem mọi người rep tiếp" để bấm là hiện ngay lập tức */
+    window.summonThreadReplies = async function(postId, cIdx, userReplyText = null) {
+        if (!activeRpChar || socialBusy) return;
+        const charName = activeRpChar.name;
+        const feed = loadFeed(charName);
+        const post = feed.find(x => x.id === postId);
+        const cmt = post?.comments?.[cIdx];
+        if (!post || !cmt) return;
+
+        cmt.replies = Array.isArray(cmt.replies) ? cmt.replies : [];
+        const p = typeof getPersona === "function" ? getPersona() : {};
+        const uName = (p.name || currentUser.name || "Bạn").trim();
+
+        if (userReplyText) {
+            cmt.replies.push({ role: "user", author: uName, text: userReplyText });
+            expandedReplyKey = `${postId}::${cIdx}`;
+            await saveFeed(charName, feed);
+            renderSocialFeed();
+        }
+
+        if (!getGoogleKeys().length) {
+            openPlayerKeyModal();
+            return showToast("Hãy nhập Key Google AI trước nhé!");
+        }
+
+        socialBusy = true;
+        expandedReplyKey = `${postId}::${cIdx}`;
+        showToast("⏳ Đang tải phản hồi...");
+
+        try {
+            const ctx = getSocContextText();
+            const existingReplies = cmt.replies.map(r => `${r.author}: ${r.text}`).join("\n");
+            
+            const prompt = `${ctx.text}\n[BÀI ĐĂNG]: ${post.author}: "${post.content}"\n[BÌNH LUẬN GỐC]: ${cmt.author}: "${cmt.text}"\n${existingReplies ? `[CÁC REP ĐÃ CÓ]:\n${existingReplies}\n` : ""}${userReplyText ? `[${uName} VỪA TRẢ LỜI]: "${userReplyText}"\n` : ""}\nHãy tạo 2-3 câu trả lời tiếp theo từ các NPC khác trong cộng đồng đối đáp qua lại tự nhiên dưới bình luận này (KHÔNG cho ${charName} vào nếu không thật sự cần thiết). KHÔNG ghi chú trong ngoặc đơn sau tên. KHÔNG giả danh ${uName}.\nTrả về JSON: {"replies":[{"role":"npc","author":"Tên tự nhiên","text":"Nội dung trả lời"}]}`;
+
+            const { reply } = await callGeminiDirect(document.getElementById("rpModelSelect").value, {
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+            }, { fastJson: true });
+
+            const parsed = parseJsonSafe(reply);
+            const curFeed = loadFeed(charName);
+            const curPost = curFeed.find(x => x.id === postId);
+            const curCmt = curPost?.comments?.[cIdx];
+
+            if (curCmt && parsed?.replies) {
+                curCmt.replies = Array.isArray(curCmt.replies) ? curCmt.replies : [];
+                parsed.replies
+                    .filter(r => r && r.role !== "user" && !isUserAliasName(r.author))
+                    .forEach(r => {
+                        curCmt.replies.push({
+                            role: r.role === "char" ? "char" : "npc",
+                            author: stripParens(r.author) || "Bạn mạng",
+                            text: r.text || ""
+                        });
+                    });
+                await saveFeed(charName, curFeed);
+                expandedReplyKey = `${postId}::${cIdx}`;
+                renderSocialFeed();
+                showToast("✨ Đã tải thêm phản hồi!");
+            }
+        } catch (e) {
+            showToast("⚠ " + e.message);
+        } finally {
+            socialBusy = false;
+        }
+    };
+})();
+</script>
+   <script>
+/* === PATCH FIX: XÁC ĐỊNH ĐÚNG GIAI ĐOẠN TÌNH CẢM & BẠN BÈ CHO THƯ TAY === */
+(function fixLetterStageAnalysis() {
+    // Định nghĩa lại các giai đoạn đa dạng và thực tế hơn
+    const REAL_STAGE_LABELS = {
+        1: "🤍 Giai đoạn 1: Khách sáo & Mới quen",
+        2: "🌿 Giai đoạn 2: Bạn bè & Oan gia thân thiết",
+        3: "🌸 Giai đoạn 3: Mập mờ & Rung động",
+        4: "💖 Giai đoạn 4: Thâm tình & Yêu sâu đậm"
+    };
+
+    // Ghi đè hàm phân tích giai đoạn tình cảm
+    window.analyzeStage = async function(char, recentText, msgCount, personaText) {
+        const apiKey = typeof getGoogleAiKey === "function" ? getGoogleAiKey() : "";
+        if (apiKey && (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) && typeof callGeminiDirect === "function") {
+            try {
+                const prompt = 
+`Phân tích mối quan hệ giữa nhân vật "${char.name}" và người chơi dựa trên tính cách và hội thoại:
+[THIẾT LẬP NHÂN VẬT]: ${char.systemPrompt || ""}
+[HỒ SƠ NGƯỜI CHƠI]: ${personaText}
+[ĐOẠN CHAT GẦN ĐÂY]:
+${recentText || "(Chưa có nhiều hội thoại)"}
+
+QUY TẮC PHÂN TÍCH QUAN TRỌNG:
+- Nếu hai người xưng hô "mày - tao", bạn bè cùng lớp, trêu chọc, rủ đi học/đi ăn, bạo lực hài hước, chiến hữu, oan gia -> BẮT BUỘC CHỌN SỐ 2 (Bạn bè & Oan gia thân thiết). Tuyệt đối KHÔNG chọn 3 hoặc 4 nếu không có tình cảm lãng mạn yêu đương!
+- Trả về DUY NHẤT 1 CON SỐ (1, 2, 3 hoặc 4):
+1: Xa cách, mới quen, xã giao, người lạ.
+2: Bạn bè, bạn thân, bạn cùng bàn, chiến hữu, oan gia trêu chọc (dù thân đến mấy nhưng là bạn thì vẫn là 2!).
+3: Mập mờ, thầm thích, thả thính, có tình cảm đôi lứa rung động.
+4: Đã xác định tình cảm yêu đương sâu đậm, người yêu, thâm tình lãng mạn.`;
+
+                const r = await callGeminiDirect("gemini-2.5-flash-lite", { 
+                    contents: [{ role: "user", parts: [{ text: prompt }] }] 
+                }, { fastJson: true });
+                
+                const n = parseInt((r.reply || "").match(/[1-4]/)?.[0] || "0", 10);
+                if (n >= 1 && n <= 4) return n;
+            } catch {}
+        }
+        
+        // Nếu không gọi được AI: mặc định là bạn bè (2) chứ KHÔNG tự nhảy lên yêu đương (4)
+        if (recentText && /mày|tao|con heo|thằng|lão|ông|bà/i.test(recentText)) return 2;
+        if (msgCount < 6) return 1;
+        return 2; 
+    };
+
+    // Khi kiểm tra thư tay, áp dụng nhãn đúng
+    if (typeof openDailyLetter === "function") {
+        const _origOpenLetter = openDailyLetter;
+        openDailyLetter = async function() {
+            // Xóa cache thư cũ bị gắn sai nhãn để tạo lại thư mới đúng nhãn
+            const uKey = typeof currentUser !== "undefined" ? currentUser.username : "guest";
+            const storeKey = `khuVuon_letterData_${safeKey(uKey)}`;
+            try {
+                const stored = JSON.parse(localStorage.getItem(storeKey) || "null");
+                if (stored && stored.stageNum === 4 && stored.content && /mày|tao|con heo/i.test(stored.content)) {
+                    localStorage.removeItem(storeKey); // Xóa để tạo lại chuẩn giai đoạn 2
+                }
+            } catch {}
+            return await _origOpenLetter();
+        };
+    }
+})();
+</script> 
 </body>
 </html>
