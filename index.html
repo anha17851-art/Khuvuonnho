@@ -1322,11 +1322,7 @@ function cutImageToPng(url, opts) {
                 if (opts.mode === "checker") return mn > 165 && df < 36;
                 return mn > minW && df < maxD;
             };
-            const cols = opts.cols || 1, rows = opts.rows || 1;
-            let cleared = Nối tiếp ngay sau dòng `const cols = opts.cols || 1, rows = opts.rows || 1;` ở trên (bạn copy phần này dán nối vào ngay dưới dòng đó là chạy hoàn chỉnh):
-
-```javascript
-            let cleared = 0;
+            const cols = opts.cols || 1, rows = opts.rows || 1; let cleared = 0;
             for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
                 const x0 = Math.floor(col * W / cols), x1 = Math.floor((col + 1) * W / cols);
                 const y0 = Math.floor(row * H / rows), y1 = Math.floor((row + 1) * H / rows);
